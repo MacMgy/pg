@@ -1,6 +1,7 @@
 package types
 
 import (
+	"bytes"
 	"database/sql/driver"
 	"encoding/json"
 	"net"
@@ -119,7 +120,18 @@ func appendBoolValue(b []byte, v reflect.Value, _ int) []byte {
 }
 
 func appendIntValue(b []byte, v reflect.Value, _ int) []byte {
-	return strconv.AppendInt(b, v.Int(), 10)
+	return appendInt(b, v.Int())
+}
+
+func appendInt(dst []byte, v int64) []byte {
+	// Ref:https://osv.dev/vulnerability/GO-2025-3764
+	//
+	// To avoid accidental comments which can lead to SQL injection, put a space before
+	// negative numbers immediately following a minus sign.
+	if v < 0 && bytes.HasSuffix(dst, []byte("-")) {
+		dst = append(dst, ' ')
+	}
+	return strconv.AppendInt(dst, v, 10)
 }
 
 func appendUintValue(b []byte, v reflect.Value, _ int) []byte {

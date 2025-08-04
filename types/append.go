@@ -16,15 +16,15 @@ func Append(b []byte, v interface{}, quote int) []byte {
 	case bool:
 		return appendBool(b, v)
 	case int8:
-		return strconv.AppendInt(b, int64(v), 10)
+		return appendInt(b, int64(v))
 	case int16:
-		return strconv.AppendInt(b, int64(v), 10)
+		return appendInt(b, int64(v))
 	case int32:
-		return strconv.AppendInt(b, int64(v), 10)
+		return appendInt(b, int64(v))
 	case int64:
-		return strconv.AppendInt(b, int64(v), 10)
+		return appendInt(b, int64(v))
 	case int:
-		return strconv.AppendInt(b, int64(v), 10)
+		return appendInt(b, int64(v))
 	case uint8:
 		return strconv.AppendUint(b, uint64(v), 10)
 	case uint16:
